@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WebDES</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23111'/><path d='M5 9l4.5 15L16 12l6.5 12L27 9' fill='none' stroke='%23e10000' stroke-width='3.6' stroke-linejoin='round' stroke-linecap='round'/></svg>">
+<style>
+:root{color-scheme:dark;--bg:#16161a;--pn:#1f1f25;--bd:#33333b;--tx:#eee;--ac:#e10000;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font:13px system-ui,sans-serif;display:flex;flex-direction:column}
+button,input,select,textarea{font:inherit}
+#bar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:linear-gradient(90deg,#fff,#000);flex-wrap:wrap}
+.logo{height:34px;width:auto;margin-right:auto}
+.b{background:#111;color:#fff;border:1px solid #444;border-radius:999px;padding:5px 12px;cursor:pointer}
+.b:hover{border-color:var(--ac)}.b.on,.b.pri{background:var(--ac);border-color:var(--ac)}
+.seg{display:flex;gap:4px}#nm{border-radius:8px;width:150px}
+#main{flex:1;display:flex;min-height:0}
+#lp,#rp{background:var(--pn);padding:10px;overflow:auto;flex:none}
+#lp{width:190px;border-right:1px solid var(--bd)}#rp{width:250px;border-left:1px solid var(--bd)}
+h4{margin:14px 0 6px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#999}h4:first-child{margin-top:0}
+.pi{padding:7px 9px;margin-bottom:5px;background:#2a2a32;border:1px solid var(--bd);border-radius:6px;cursor:grab}.pi:hover{border-color:var(--ac)}
+.ly{padding:4px 8px;border-radius:4px;cursor:pointer;font-size:12px}.ly:hover{background:#2a2a32}.ly.on{background:var(--ac)}
+label{display:block;margin-bottom:8px;font-size:11px;color:#aaa}
+label input,label select,label textarea{display:block;width:100%;margin-top:3px;padding:5px 7px;background:#121216;color:var(--tx);border:1px solid var(--bd);border-radius:5px}
+label input[type=color]{height:30px;padding:2px}textarea{resize:vertical;font-family:ui-monospace,monospace}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.hint{color:#888;font-size:12px;line-height:1.45}
+#cv{flex:1;overflow:auto;padding:24px;background:#0e0e11}
+#wrap{position:relative;margin:0 auto;min-height:480px;user-select:none;touch-action:none;box-shadow:0 0 0 1px #333,0 8px 40px #000a}
+#wrap:not(.prev) .el{cursor:move}.prev .el{pointer-events:none}
+.hov{outline:2px dashed var(--ac);outline-offset:-2px}
+#ov{position:absolute;inset:0;pointer-events:none}.sb{position:absolute;outline:2px solid var(--ac)}
+.h{position:absolute;width:9px;height:9px;background:#fff;border:1px solid var(--ac);pointer-events:auto}
+.gl{position:absolute;background:#ff3bd4}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#000;color:#fff;padding:8px 14px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%}
+</style>
+<style id="ds"></style></head>
+<body>
+<div id="bar"><svg class="logo" role="img" aria-label="WebDES" viewBox="120 300 660 300" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:affinity="https://www.affinity.studio/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+    <g transform="matrix(1,0,0,1,268.725141,44.09752)">
+        <g transform="matrix(0.662822,0,0,0.662822,-80.133298,42.032783)">
+            <g transform="matrix(7.673528,0,0,7.673528,-1408.861363,-2847.311356)">
+                <path d="M199.355,414.866L206.582,414.866L206.582,434.251C206.582,437.327 206.671,439.321 206.85,440.232C207.16,441.697 207.896,442.873 209.06,443.76C210.224,444.647 211.815,445.091 213.833,445.091C215.884,445.091 217.43,444.671 218.472,443.833C219.513,442.995 220.14,441.966 220.351,440.745C220.563,439.524 220.669,437.498 220.669,434.666L220.669,414.866L227.895,414.866L227.895,433.665C227.895,437.962 227.7,440.997 227.309,442.771C226.919,444.545 226.199,446.043 225.149,447.263C224.099,448.484 222.695,449.457 220.937,450.181C219.18,450.905 216.885,451.267 214.053,451.267C210.635,451.267 208.043,450.873 206.277,450.083C204.511,449.294 203.115,448.268 202.09,447.007C201.064,445.746 200.389,444.423 200.063,443.04C199.591,440.989 199.355,437.962 199.355,433.958L199.355,414.866Z"/>
+            </g>
+            <g transform="matrix(7.673528,0,0,7.673528,-1244.627786,-2847.311356)">
+                <path d="M199.355,414.866L206.582,414.866L206.582,434.251C206.582,437.327 206.671,439.321 206.85,440.232C207.16,441.697 207.896,442.873 209.06,443.76C210.224,444.647 211.815,445.091 213.833,445.091C215.884,445.091 217.43,444.671 218.472,443.833C219.513,442.995 220.14,441.966 220.351,440.745C220.563,439.524 220.669,437.498 220.669,434.666L220.669,414.866L227.895,414.866L227.895,433.665C227.895,437.962 227.7,440.997 227.309,442.771C226.919,444.545 226.199,446.043 225.149,447.263C224.099,448.484 222.695,449.457 220.937,450.181C219.18,450.905 216.885,451.267 214.053,451.267C210.635,451.267 208.043,450.873 206.277,450.083C204.511,449.294 203.115,448.268 202.09,447.007C201.064,445.746 200.389,444.423 200.063,443.04C199.591,440.989 199.355,437.962 199.355,433.958L199.355,414.866Z"/>
+            </g>
+        </g>
+        <g transform="matrix(6.831977,0,0,6.831977,-1944.236672,-2344.349138)">
+            <path d="M337.531,400.075L341.242,400.636C340.624,403.403 339.505,405.491 337.885,406.899C336.266,408.306 334.26,409.01 331.867,409.01C328.856,409.01 326.419,407.867 324.555,405.58C322.691,403.293 321.76,399.993 321.76,395.68C321.76,391.204 322.7,387.79 324.579,385.439C326.459,383.087 328.84,381.911 331.721,381.911C334.471,381.911 336.766,383.066 338.605,385.378C340.444,387.689 341.364,391.033 341.364,395.412L341.34,396.584L325.471,396.584C325.617,399.497 326.292,401.694 327.497,403.175C328.701,404.656 330.166,405.397 331.891,405.397C334.593,405.397 336.473,403.623 337.531,400.075ZM325.69,392.97L337.555,392.97C337.393,390.724 336.913,389.048 336.115,387.941C334.959,386.33 333.486,385.524 331.696,385.524C330.085,385.524 328.709,386.195 327.57,387.538C326.431,388.881 325.804,390.692 325.69,392.97Z"/>
+        </g>
+        <g transform="matrix(5.172916,0,0,5.172916,-1284.815656,-1662.744945)">
+            <path d="M323.371,408.424L323.371,372.633L334.382,372.633C336.611,372.633 338.377,372.979 339.68,373.67C340.982,374.361 342.048,375.439 342.878,376.903C343.708,378.367 344.123,379.985 344.123,381.758C344.123,383.4 343.765,384.88 343.049,386.198C342.332,387.515 341.323,388.572 340.021,389.369C341.73,389.988 343.077,391.043 344.062,392.533C345.047,394.023 345.539,395.859 345.539,398.042C345.539,400.208 345.095,402.109 344.208,403.746C343.321,405.383 342.137,406.572 340.656,407.313C339.175,408.054 337.14,408.424 334.553,408.424L323.371,408.424ZM327.253,387.672L333.6,387.672C335.261,387.672 336.441,387.559 337.14,387.331C338.15,386.989 338.927,386.415 339.472,385.609C340.017,384.804 340.29,383.709 340.29,382.326C340.29,381.04 340.042,379.97 339.545,379.115C339.049,378.261 338.39,377.671 337.568,377.345C336.746,377.02 335.269,376.857 333.137,376.857L327.253,376.857L327.253,387.672ZM327.253,404.201L334.553,404.201C336.164,404.201 337.352,404.054 338.117,403.761C339.224,403.338 340.066,402.642 340.644,401.674C341.222,400.705 341.511,399.489 341.511,398.024C341.511,396.673 341.234,395.53 340.68,394.594C340.127,393.658 339.382,392.974 338.447,392.543C337.511,392.112 336.042,391.896 334.04,391.896L327.253,391.896L327.253,404.201Z"/>
+        </g>
+    </g>
+    <g transform="matrix(4.339155,1.024908,-1.024908,4.339155,-328.282392,-1664.331487)">
+        <path d="M241.406,419.94C242.073,419.908 242.61,419.892 243.017,419.892C244.938,419.892 246.419,420.136 247.461,420.624C248.714,421.194 249.756,422.252 250.586,423.798C251.269,425.116 251.611,426.386 251.611,427.606C251.611,431.334 249.756,435.264 246.045,439.398C243.115,442.654 239.868,445.469 236.303,447.846C231.828,450.824 227.873,452.313 224.438,452.313C222.892,452.313 221.639,451.858 220.678,450.946C219.718,450.035 219.238,448.806 219.238,447.26C219.238,446.316 219.368,445.38 219.629,444.452L214.013,450.604C213.59,451.076 213.175,451.312 212.768,451.312C212.068,451.312 211.719,450.995 211.719,450.36C211.719,450.132 211.816,449.823 212.011,449.433C212.532,448.31 216.17,444.086 222.925,436.762L235.4,423.212C232.34,423.765 229.769,424.445 227.685,425.25C225.602,426.056 224.284,426.459 223.73,426.459C222.982,426.459 222.607,426.215 222.607,425.727C222.607,425.287 224.121,424.49 227.148,423.334C230.176,422.178 233.911,421.194 238.354,420.38L239.77,419.086C240.47,418.451 240.934,418.134 241.162,418.134C241.601,418.134 241.821,418.419 241.821,418.988C241.821,419.184 241.683,419.501 241.406,419.94ZM239.648,422.553L223.633,439.96C222.331,441.392 221.5,442.409 221.142,443.012C220.524,444.07 220.215,445.331 220.215,446.796C220.215,448.993 221.395,450.092 223.755,450.092C226.522,450.092 230.037,448.692 234.302,445.893C238.419,443.174 241.984,440.009 244.995,436.395C248.266,432.473 249.902,429.112 249.902,426.312C249.902,423.48 248.136,422.064 244.604,422.064C243.042,422.064 241.39,422.227 239.648,422.553Z" style="fill:rgb(255,0,0);fill-rule:nonzero;"/>
+        <path d="M271.045,431.391C268.978,431.391 267.073,431.049 265.332,430.365C263.004,429.454 261.841,428.135 261.841,426.41C261.841,423.643 264.868,421.34 270.923,419.501C275.626,418.085 279.85,417.377 283.594,417.377C287.337,417.377 289.209,418.606 289.209,421.063C289.209,422.431 287.858,423.749 285.156,425.019C282.78,426.142 280.794,426.703 279.199,426.703C278.206,426.703 277.71,426.288 277.71,425.458C277.71,424.937 278.125,424.4 278.955,423.847C279.72,423.326 280.379,423.065 280.932,423.065C281.258,423.065 281.421,423.179 281.421,423.407C281.421,423.505 281.201,423.668 280.761,423.895C280.257,424.156 279.956,424.343 279.858,424.457C280.005,424.587 280.208,424.652 280.469,424.652C281.315,424.652 282.731,424.17 284.717,423.205C286.865,422.158 287.939,421.283 287.939,420.58C287.939,419.926 286.759,419.599 284.399,419.599C281.762,419.599 278.629,420.063 275,420.993C272.591,421.63 270.369,422.364 268.335,423.195C265.047,424.566 263.403,425.846 263.403,427.037C263.403,428.472 265.674,429.484 270.215,430.071C272.819,430.414 275.716,430.585 278.906,430.585C279.557,430.585 279.883,430.829 279.883,431.317C279.883,432.213 278.833,432.709 276.733,432.807C270.337,433.099 264.241,434.586 258.447,437.268C252.506,440.014 249.536,442.761 249.536,445.508C249.536,448.189 251.839,449.53 256.445,449.53C259.196,449.53 261.865,448.912 264.453,447.675C266.194,446.845 267.92,445.705 269.629,444.257C271.094,443.02 271.842,442.401 271.875,442.401C272.249,442.401 272.436,442.857 272.436,443.769C272.436,445.282 270.76,447.016 267.407,448.969C264.054,450.922 260.669,451.898 257.251,451.898C251.017,451.898 247.9,449.419 247.9,444.461C247.9,441.242 250.114,438.454 254.541,436.097C257.503,434.52 261.157,433.26 265.503,432.317C266.723,432.008 268.571,431.7 271.045,431.391Z" style="fill:rgb(255,0,0);fill-rule:nonzero;"/>
+        <path d="M306.933,438.408C306.933,440.151 305.648,442.196 303.076,444.542C300.39,447.002 297.135,448.916 293.31,450.285C289.681,451.572 285.962,452.216 282.153,452.216C276.977,452.216 274.389,450.661 274.389,447.553C274.389,445.697 275.846,444.005 278.76,442.475C281.299,441.124 283.61,440.448 285.693,440.448C286.36,440.448 286.694,440.652 286.694,441.059C286.694,441.335 286.352,441.522 285.669,441.62C283.683,441.929 281.762,442.499 279.907,443.329C277.303,444.468 276.001,445.746 276.001,447.162C276.001,448.887 278.011,449.75 282.031,449.75C285.303,449.75 288.81,449.098 292.553,447.795C296.378,446.459 299.511,444.757 301.953,442.688C304.329,440.668 305.517,439.154 305.517,438.144C305.517,437.15 303.914,436.466 300.708,436.091C295.402,435.472 292.431,435.089 291.797,434.943C288.59,434.161 286.987,432.777 286.987,430.79C286.987,428.265 288.867,425.863 292.627,423.583C295.703,421.71 299.617,420.13 304.37,418.843C308.537,417.719 311.873,417.157 314.38,417.157C317.586,417.157 319.189,418.15 319.189,420.136C319.189,421.845 317.7,423.855 314.721,426.166C311.841,428.396 309.489,429.511 307.666,429.511C306.201,429.511 305.469,429.006 305.469,427.997C305.469,427.151 306.307,426.158 307.983,425.019C309.578,423.944 310.823,423.407 311.719,423.407C312.028,423.407 312.182,423.505 312.182,423.7L309.668,425.067C307.991,425.979 307.121,426.646 307.055,427.069C307.137,427.183 307.275,427.24 307.47,427.24C308.642,427.24 310.571,426.459 313.257,424.896C316.105,423.236 317.529,421.869 317.529,420.795C317.529,419.851 316.39,419.379 314.111,419.379C311.507,419.379 307.837,420.129 303.1,421.628C299.91,422.639 297.111,423.715 294.702,424.856C290.535,426.813 288.452,428.581 288.452,430.163C288.452,431.173 289.77,431.923 292.407,432.412L300.244,433.422C303.304,433.878 305.167,434.546 305.835,435.426C306.567,436.42 306.933,437.414 306.933,438.408Z" style="fill:rgb(255,0,0);fill-rule:nonzero;"/>
+    </g>
+</svg>
+<input id="nm" class="b" value="Untitled site" aria-label="Project name">
+<button class="b" data-a="undo">↶ Undo</button><button class="b" data-a="redo">↷ Redo</button>
+<span class="seg"><button class="b" data-v="0">Desktop</button><button class="b" data-v="1">Tablet</button><button class="b" data-v="2">Phone</button></span>
+<button class="b" data-a="mob">Mobile editor</button>
+<button class="b" data-a="open">Open .wdsc</button><button class="b" data-a="save">Save .wdsc</button><button class="b pri" data-a="exp">Export HTML</button>
+<input type="file" id="fo" accept=".wdsc,.json" hidden></div>
+<div id="main"><div id="lp"><h4>Elements</h4><div id="pal"></div><h4>Layers</h4><div id="ly"></div></div>
+<div id="cv"><div id="wrap"></div></div><div id="rp"></div></div>
+<div id="toast"></div>
+<script>
+const $=i=>document.getElementById(i);
+const VW=[1000,768,390],HD=['nw','n','ne','e','se','s','sw','w'];
+const NEW=()=>({name:'Untitled site',h:900,bg:'#ffffff',n:0,els:[]});
+let S,H=[],R=[],sel=null,view=0,mob=false,hov=null,guides={x:[],y:[]},tm,mt;
+try{S=JSON.parse(localStorage.getItem('wdes'));if(!S||!Array.isArray(S.els))S=NEW()}catch(e){S=NEW()}
+const PH="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200'%3E%3Crect width='300' height='200' fill='%23ddd'/%3E%3C/svg%3E";
+const D={heading:{w:500,h:60,p:{text:'Heading',size:40,color:'#111111',weight:700,align:'left'}},
+text:{w:320,h:60,p:{text:'Edit this text in the panel on the right.',size:18,color:'#333333',weight:400,align:'left'}},
+button:{w:160,h:48,p:{text:'Click me',href:'#',bg:'#e10000',color:'#ffffff',size:16,radius:8}},
+image:{w:300,h:200,p:{src:'',fit:'cover',radius:0}},
+box:{w:300,h:200,p:{bg:'#eeeeee',radius:0}},
+stack:{w:320,h:160,p:{dir:'column',gap:12,pad:12,bg:'#f2f2f2',radius:8}},
+code:{w:300,h:120,p:{code:'<div style="padding:16px;background:#ffe0e0;border-radius:8px">Custom HTML here</div>'}}};
+const NM={heading:'Heading',text:'Text',button:'Button',image:'Image',box:'Box',stack:'Stack box',code:'Custom code'};
+const FD={heading:[['text','Text','ta'],['size','Size','n'],['color','Color','c'],['weight','Weight','s',[400,700]],['align','Align','s',['left','center','right']]],
+button:[['text','Label','t'],['href','Link','t'],['bg','Background','c'],['color','Text color','c'],['size','Size','n'],['radius','Radius','n']],
+image:[['src','Image','f'],['fit','Fit','s',['cover','contain','fill']],['radius','Radius','n']],
+box:[['bg','Color','c'],['radius','Radius','n']],
+stack:[['dir','Direction','s',['column','row']],['gap','Gap','n'],['pad','Padding','n'],['bg','Color','c'],['radius','Radius','n']],
+code:[['code','HTML / CSS','ta']]};FD.text=FD.heading;
+const get=id=>S.els.find(e=>e.id==id),editable=()=>view==0||mob;
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safe=u=>/^(https?:|mailto:|tel:|#|\/|\.)/i.test(u)?u:'#';
+const tops=()=>S.els.filter(e=>!e.parent).sort((a,b)=>a.y-b.y||a.x-b.x);
+const hh=e=>e.t=='stack'?`min-height:${e.h}px`:`height:${e.h}px`;
+function vs(e){const p=e.p,t=e.t;let s=`z-index:${S.els.indexOf(e)+1};`;
+ if(t=='text'||t=='heading')s+=`font-size:${p.size}px;color:${p.color};font-weight:${p.weight};text-align:${p.align};line-height:1.25;`;
+ if(t=='button')s+=`display:flex;align-items:center;justify-content:center;background:${p.bg};color:${p.color};font-size:${p.size}px;border-radius:${p.radius}px;text-decoration:none;font-weight:600;`;
+ if(t=='image')s+=`object-fit:${p.fit};border-radius:${p.radius}px;background:#ddd;`;
+ if(t=='box')s+=`background:${p.bg};border-radius:${p.radius}px;`;
+ if(t=='stack')s+=`display:flex;flex-direction:${p.dir};gap:${p.gap}px;padding:${p.pad}px;background:${p.bg};border-radius:${p.radius}px;`;
+ if(t=='code')s+='overflow:hidden;';return s}
+const cd=()=>`.pg{position:relative;width:1000px;height:${S.h}px;margin:0 auto;background:${S.bg};overflow:hidden;font-family:system-ui,-apple-system,sans-serif}.pg p,.pg h2{margin:0}.el{display:block;box-sizing:border-box}`+S.els.map(e=>`.e${e.id}{${vs(e)}${e.parent?`width:${e.w}px;${hh(e)};flex:none;max-width:100%`:`position:absolute;left:${e.x}px;top:${e.y}px;width:${e.w}px;${hh(e)}`}}`).join('');
+const ct=()=>`.pg{width:auto;height:auto;min-height:0;margin:0;display:flex;flex-direction:column;gap:16px;padding:16px}`+tops().map(e=>`.e${e.id}{position:relative;left:auto;top:auto;max-width:100%;align-self:center;${e.t=='text'||e.t=='heading'?'height:auto;':''}}`).join('');
+const cp=()=>{const ms=tops().filter(e=>e.m);return ms.map(e=>`.e${e.id}{position:absolute;left:${e.m.x}px;top:${e.m.y}px;width:${e.m.w}px;${hh({t:e.t,h:e.m.h})};max-width:none;align-self:auto}`).join('')+(ms.length?`.pg{min-height:${Math.max(...ms.map(e=>e.m.y+e.m.h))+16}px}`:'')};
+function mk(e,ed){const p=e.p,a=ed?` data-id="${e.id}" draggable="false"`:'',c=`el e${e.id}`+(ed&&hov==e.id?' hov':'');
+ switch(e.t){
+ case'text':return`<p class="${c}"${a}>${esc(p.text).replace(/\n/g,'<br>')}</p>`;
+ case'heading':return`<h2 class="${c}"${a}>${esc(p.text).replace(/\n/g,'<br>')}</h2>`;
+ case'button':return`<a class="${c}"${a} href="${ed?'#':esc(safe(p.href))}">${esc(p.text)}</a>`;
+ case'image':return`<img class="${c}"${a} src="${esc(p.src||PH)}" alt="">`;
+ case'box':return`<div class="${c}"${a}></div>`;
+ case'stack':return`<div class="${c}"${a}>${S.els.filter(k=>k.parent==e.id).map(k=>mk(k,ed)).join('')}</div>`;
+ default:return`<div class="${c}"${a}>${p.code}</div>`}}
+const pgh=ed=>`<div class="pg">${tops().map(e=>mk(e,ed)).join('')}</div>`;
+const exp=()=>`<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(S.name)}</title><style>body{margin:0;background:${S.bg}}${cd()}@media(max-width:900px){${ct()}}@media(max-width:600px){${cp()}}</style></head><body>${pgh(0)}</body></html>`;
+function auto(){clearTimeout(tm);tm=setTimeout(()=>{try{localStorage.setItem('wdes',JSON.stringify(S))}catch(e){}},400)}
+function render(){$('ds').textContent=cd()+(view>0?ct():'')+(view>1?cp():'');
+ const w=$('wrap');w.style.width=VW[view]+'px';w.style.background=S.bg;w.classList.toggle('prev',!editable());
+ w.innerHTML=pgh(1)+'<div id="ov"></div>';ov();lay();auto()}
+function ov(){const el=sel&&editable()&&$('wrap').querySelector(`[data-id="${sel}"]`),W=$('wrap').getBoundingClientRect();let h='';
+ if(el){const r=el.getBoundingClientRect();h+=`<div class="sb" style="left:${r.left-W.left}px;top:${r.top-W.top}px;width:${r.width}px;height:${r.height}px">`+HD.map(k=>`<i class="h" data-h="${k}" style="left:${k.includes('w')?'-5px':k.includes('e')?'calc(100% - 4px)':'calc(50% - 5px)'};top:${k.includes('n')?'-5px':k.includes('s')?'calc(100% - 4px)':'calc(50% - 5px)'};cursor:${k}-resize"></i>`).join('')+'</div>'}
+ guides.x.forEach(x=>h+=`<div class="gl" style="left:${x}px;top:0;width:1px;height:100%"></div>`);
+ guides.y.forEach(y=>h+=`<div class="gl" style="top:${y}px;left:0;height:1px;width:100%"></div>`);$('ov').innerHTML=h}
+const lay=()=>$('ly').innerHTML=S.els.slice().reverse().map(e=>`<div class="ly${e.id==sel?' on':''}" data-l="${e.id}">${e.parent?'↳ ':''}${NM[e.t]}</div>`).join('')||'<p class="hint">Nothing yet.</p>';
+function fld(e,[k,l,t,o]){const v=e.p[k];let i;
+ if(t=='ta')i=`<textarea data-k="${k}" rows="${k=='code'?8:3}">${esc(v)}</textarea>`;
+ else if(t=='s')i=`<select data-k="${k}">${o.map(x=>`<option ${x==v?'selected':''}>${x}</option>`).join('')}</select>`;
+ else if(t=='c')i=`<input type="color" data-k="${k}" value="${v}">`;
+ else if(t=='n')i=`<input type="number" data-k="${k}" value="${v}">`;
+ else if(t=='f')i=`<input type="file" accept="image/*" id="fi">`;
+ else i=`<input data-k="${k}" value="${esc(v)}">`;
+ return`<label>${l}${i}</label>`}
+function panel(){const e=get(sel);let h='';
+ if(!e)h=`<h4>Page</h4><label>Height (desktop)<input type="number" data-pg="h" value="${S.h}"></label><label>Background<input type="color" data-pg="bg" value="${S.bg}"></label><button class="b" data-a="rstall">Reset phone layout to auto</button><p class="hint">Drag an element from the left onto the page, or click it to add. Select a Stack box first to add into it. Tablet and phone auto-stack; use Mobile editor to override the phone layout. Pink lines show snapping.</p>`;
+ else{h=`<h4>${NM[e.t]}</h4>`+FD[e.t].map(f=>fld(e,f)).join('');
+  if(view==0)h+=`<div class="g">${(e.parent?['w','h']:['x','y','w','h']).map(k=>`<label>${k.toUpperCase()}<input type="number" data-g="${k}" value="${Math.round(e[k])}"></label>`).join('')}</div>`;
+  else h+=`<p class="hint">${e.m?'Custom phone layout.':'Auto-stacked.'}${mob?' Drag or resize it in the phone view to override.':''}</p>`+(e.m?'<button class="b" data-a="rst">Reset to auto</button>':'');
+  h+=`<div class="row"><button class="b" data-a="dup">Duplicate</button><button class="b" data-a="del">Delete</button><button class="b" data-a="bk">Back</button><button class="b" data-a="fw">Front</button></div>`}
+ $('rp').innerHTML=h}
+const btns=()=>{document.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',+b.dataset.v==view&&!mob));document.querySelector('[data-a=mob]').classList.toggle('on',mob)};
+const fix=()=>{if(!get(sel)||!editable())sel=null;$('nm').value=S.name;render();panel();btns()};
+const hist=()=>{H.push(JSON.stringify(S));if(H.length>80)H.shift();R=[]};
+const undo=()=>{if(H.length){R.push(JSON.stringify(S));S=JSON.parse(H.pop());fix()}};
+const redo=()=>{if(R.length){H.push(JSON.stringify(S));S=JSON.parse(R.pop());fix()}};
+function msg(t){const e=$('toast');e.textContent=t;e.style.opacity=1;clearTimeout(mt);mt=setTimeout(()=>e.style.opacity=0,3000)}
+function add(t,x,y,pid){if(!editable())return msg('Switch to Desktop or Mobile editor to add elements.');hist();const d=D[t],n=++S.n;
+ S.els.push({id:n,t,x:Math.max(0,Math.round(x==null?60+n*24%360:x)),y:Math.max(0,Math.round(y==null?60+n*36%300:y)),w:d.w,h:d.h,p:{...d.p},parent:pid||null,m:null});sel=n;render();panel()}
+function act(a){const e=get(sel);hist();
+ if(a=='rstall')S.els.forEach(k=>k.m=null);
+ else if(e){if(a=='rst')e.m=null;
+ else if(a=='del'){S.els=S.els.filter(k=>k!==e&&k.parent!=e.id);sel=null}
+ else if(a=='dup'){const c=JSON.parse(JSON.stringify(e));c.id=++S.n;if(!e.parent){c.x+=24;c.y+=24;c.m=null}S.els.push(c);
+  S.els.filter(k=>k.parent==e.id).forEach(k=>{const d=JSON.parse(JSON.stringify(k));d.id=++S.n;d.parent=c.id;S.els.push(d)});sel=c.id}
+ else{const sb=S.els.filter(k=>k.parent==e.parent),o=sb[sb.indexOf(e)+(a=='fw'?1:-1)];if(o){const A=S.els.indexOf(e),B=S.els.indexOf(o);[S.els[A],S.els[B]]=[S.els[B],S.els[A]]}}}
+ render();panel()}
+function put(e,n){const r=Math.round;if(e.parent){e.w=r(n.w);e.h=r(n.h)}else if(view>0)e.m={x:r(n.x),y:r(n.y),w:r(n.w),h:r(n.h)};else{e.x=r(n.x);e.y=r(n.y);e.w=r(n.w);e.h=r(n.h)}}
+function snap(e,n){const W=$('wrap').getBoundingClientRect(),pw=VW[view],xs=[0,pw/2,pw],ys=[0];
+ S.els.forEach(o=>{if(o==e||o.parent)return;const q=$('wrap').querySelector(`[data-id="${o.id}"]`).getBoundingClientRect(),x=q.left-W.left,y=q.top-W.top;xs.push(x,x+q.width/2,x+q.width);ys.push(y,y+q.height/2,y+q.height)});
+ const best=(ts,pos,sz)=>{let b=null,g=null;for(const t of ts)for(const k of[0,sz/2,sz]){const d=t-(pos+k);if(Math.abs(d)<6&&(b===null||Math.abs(d)<Math.abs(b))){b=d;g=t}}return[b||0,g]};
+ const[dx,gx]=best(xs,n.x,n.w),[dy,gy]=best(ys,n.y,n.h);guides={x:gx==null?[]:[gx],y:gy==null?[]:[gy]};return[n.x+dx,n.y+dy]}
+function stackAt(m,e){if(e.t=='stack'||view>0)return null;for(const n of document.elementsFromPoint(m.clientX,m.clientY)){const s=n.dataset&&n.dataset.id&&get(+n.dataset.id);if(s&&s.t=='stack'&&s!==e)return s.id}return null}
+function dropIn(e,sid,m){const st=get(sid),ks=S.els.filter(k=>k.parent==sid&&k!==e);let ref=null;
+ for(const k of ks){const r=$('wrap').querySelector(`[data-id="${k.id}"]`).getBoundingClientRect();if((st.p.dir=='row'?r.left+r.width/2-m.clientX:r.top+r.height/2-m.clientY)>0){ref=k;break}}
+ e.parent=sid;e.m=null;S.els=S.els.filter(k=>k!==e);S.els.splice(ref?S.els.indexOf(ref):S.els.length,0,e)}
+function drag(mode,hd,ev){const e=get(sel);if(mob&&e.parent&&mode=='m')return;
+ const W=$('wrap').getBoundingClientRect(),q=$('wrap').querySelector(`[data-id="${e.id}"]`).getBoundingClientRect(),o={x:q.left-W.left,y:q.top-W.top,w:q.width,h:q.height},sx=ev.clientX,sy=ev.clientY;let moved=false;
+ const mv=m=>{const dx=m.clientX-sx,dy=m.clientY-sy;if(!moved&&Math.abs(dx)+Math.abs(dy)<3)return;
+  if(!moved){hist();moved=true;if(mode=='m'&&e.parent)e.parent=null}
+  let n={...o};
+  if(mode=='m'){n.x=o.x+dx;n.y=o.y+dy;[n.x,n.y]=snap(e,n)}
+  else{if(hd.includes('e'))n.w=o.w+dx;if(hd.includes('w')){n.w=o.w-dx;n.x=o.x+dx}if(hd.includes('s'))n.h=o.h+dy;if(hd.includes('n')){n.h=o.h-dy;n.y=o.y+dy}n.w=Math.max(20,n.w);n.h=Math.max(20,n.h)}
+  put(e,n);hov=mode=='m'?stackAt(m,e):null;render()};
+ const up=m=>{removeEventListener('pointermove',mv);if(moved&&mode=='m'&&hov!=null)dropIn(e,hov,m);hov=null;guides={x:[],y:[]};render();panel()};
+ addEventListener('pointermove',mv);addEventListener('pointerup',up,{once:true})}
+function img(f){if(!f)return;const r=new FileReader(),set=u=>{get(sel).p.src=u;render()};
+ r.onload=()=>{if(/svg|gif/.test(f.type)||f.size<250000)return set(r.result);
+  const i=new Image();i.onload=()=>{const s=Math.min(1,1600/i.width),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);set(c.toDataURL(f.type=='image/png'?'image/png':'image/jpeg',.85))};i.src=r.result};r.readAsDataURL(f)}
+async function dl(fn,txt,mime){
+ try{const C=window.claude&&await claude.use('downloads');
+  if(C){const f=fn.endsWith('.wdsc')?fn+'.json':fn;await C.save({filename:f,data:txt});return msg('Saved '+f+(f!=fn?' (a .wdsc file inside — WebDES opens either name)':''))}}
+ catch(e){if(e&&e.code=='declined')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:mime}));a.download=fn;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+const slug=()=>S.name.trim().replace(/[^\w-]+/g,'-')||'site';
+// events
+$('pal').innerHTML=Object.keys(NM).map(t=>`<div class="pi" draggable="true" data-t="${t}">${NM[t]}</div>`).join('');
+$('pal').ondragstart=ev=>ev.dataTransfer.setData('text/plain',ev.target.dataset.t);
+$('pal').onclick=ev=>{const t=ev.target.dataset.t;if(!t)return;const s=get(sel);add(t,null,null,s&&s.t=='stack'&&t!='stack'&&view==0?s.id:null)};
+$('ly').onclick=ev=>{const id=ev.target.dataset.l;if(id&&editable()){sel=+id;render();panel()}};
+const wr=$('wrap');
+wr.ondragover=ev=>ev.preventDefault();
+wr.ondrop=ev=>{ev.preventDefault();const t=ev.dataTransfer.getData('text/plain');if(!D[t])return;const r=wr.getBoundingClientRect(),h=ev.target.closest&&ev.target.closest('[data-id]');let s=h&&get(+h.dataset.id);if(s&&s.parent)s=get(s.parent);
+ add(t,ev.clientX-r.left-40,ev.clientY-r.top-20,s&&s.t=='stack'&&t!='stack'&&view==0?s.id:null)};
+wr.onclick=ev=>ev.preventDefault();
+wr.onpointerdown=ev=>{if(!editable()||ev.button)return;const hd=ev.target.dataset&&ev.target.dataset.h,el=ev.target.closest('[data-id]');
+ if(hd)return drag('r',hd,ev);
+ if(!el){sel=null;render();panel();return}
+ sel=+el.dataset.id;render();panel();drag('m',null,ev)};
+const rp=$('rp');
+rp.addEventListener('focusin',hist);
+rp.addEventListener('input',ev=>{const t=ev.target,e=get(sel),k=t.dataset.k,g=t.dataset.g,pg=t.dataset.pg;
+ if(pg)S[pg]=pg=='h'?+t.value:t.value;else if(e&&k){e.p[k]=typeof e.p[k]=='number'?+t.value:t.value}else if(e&&g)e[g]=+t.value;render()});
+rp.addEventListener('change',ev=>{if(ev.target.id=='fi')img(ev.target.files[0])});
+rp.addEventListener('click',ev=>{const a=ev.target.dataset.a;if(a)act(a)});
+$('nm').oninput=ev=>{S.name=ev.target.value;auto()};
+$('fo').onchange=async ev=>{const f=ev.target.files[0];ev.target.value='';if(!f)return;
+ try{const d=JSON.parse(await f.text());if(d.app!='WebDES'||!d.project||!Array.isArray(d.project.els))throw 0;hist();S={...NEW(),...d.project};sel=null;fix();msg('Opened “'+S.name+'”')}
+ catch(e){msg('That doesn’t look like a WebDES Savecode file.')}};
+$('bar').onclick=ev=>{const d=ev.target.dataset;
+ if(d.v!=null){view=+d.v;mob=false;fix()}
+ else if(d.a=='mob'){mob=!mob;view=mob?2:0;fix()}
+ else if(d.a=='undo')undo();else if(d.a=='redo')redo();
+ else if(d.a=='open')$('fo').click();
+ else if(d.a=='save')dl(slug()+'.wdsc',JSON.stringify({app:'WebDES',version:1,project:S}),'application/json');
+ else if(d.a=='exp')dl(slug()+'.html',exp(),'text/html')};
+addEventListener('keydown',ev=>{if(/INPUT|TEXTAREA|SELECT/.test(ev.target.tagName))return;const c=ev.ctrlKey||ev.metaKey;
+ if(c&&ev.key=='z'){ev.preventDefault();ev.shiftKey?redo():undo()}else if(c&&ev.key=='y')redo();
+ else if((ev.key=='Delete'||ev.key=='Backspace')&&sel&&editable())act('del')});
+fix();
+</script></body></html>
